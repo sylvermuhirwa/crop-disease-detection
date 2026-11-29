@@ -4,6 +4,8 @@ A lightweight, offline-capable prototype that looks at a phone photo of one cass
 
 Built by **Sylver Muhirwa**. Research prototype. **Not tested with farmers. Not a replacement for an extension officer.**
 
+**Try it online:** [muhirwa-cassava-check.streamlit.app](https://muhirwa-cassava-check.streamlit.app). It runs on free hosting, so the first visit after a quiet period can take a moment to wake up. The heatmap option is only available when you run the app on your own computer.
+
 ## Why this project
 
 Cassava is a staple crop for millions of families in East Africa. Diseases such as Cassava Mosaic Disease and Cassava Brown Streak Disease can destroy a harvest before farmers recognise them, and extension officers are few. This project asks a narrow question: can a small model that runs on an ordinary CPU give a useful first check, and, just as important, know when not to answer?
