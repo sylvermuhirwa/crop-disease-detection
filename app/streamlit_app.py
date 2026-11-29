@@ -1,7 +1,8 @@
-"""Cassava Leaf Check: a simple web app for a first look at a cassava leaf photo.
+"""Muhirwa Cassava Leaf Check: a simple web app for a first look at a cassava leaf photo.
 
 Run with:  streamlit run app/streamlit_app.py
 """
+import importlib.util
 import json
 from pathlib import Path
 
@@ -10,10 +11,15 @@ from PIL import Image
 
 import engine                      # quality check, prediction, calibration, heatmap
 
+APP_NAME = "Muhirwa Cassava Leaf Check"
 APP_DIR = Path(__file__).parent
 LANGUAGES = {"English": "i18n_en.json", "Kinyarwanda": "i18n_rw.json"}
 
-st.set_page_config(page_title="Cassava Leaf Check", page_icon="🌿", layout="centered")
+# The heatmap needs PyTorch. If it is not installed (for example on a small server), hide that option.
+HEATMAP_AVAILABLE = (importlib.util.find_spec("torch") is not None
+                     and importlib.util.find_spec("timm") is not None)
+
+st.set_page_config(page_title=APP_NAME, page_icon="🌿", layout="centered")
 
 
 def show_list(items):
@@ -22,12 +28,22 @@ def show_list(items):
         st.markdown(f"- {item}")
 
 
+def show_footer(ui, adv):
+    st.caption(adv["disclaimer"])
+    st.caption(ui["footer"])
+    # Centered, as the very last line of the page
+    st.markdown(
+        f"<div style='text-align:center; margin-top:2rem; padding-bottom:1rem;'>"
+        f"<b>{ui['built_by']}</b></div>",
+        unsafe_allow_html=True,
+    )
+
 # 1. Language: all texts come from the JSON files, so translations can be edited without touching code
 choice = st.radio("Language / Ururimi", list(LANGUAGES), horizontal=True)
 text = json.load(open(APP_DIR / LANGUAGES[choice], encoding="utf-8"))
 ui, adv = text["ui"], text["advice"]
 
-st.title(ui["app_title"])
+st.title(APP_NAME)
 st.write(ui["app_subtitle"])
 st.warning(ui["cassava_only"])
 
@@ -38,7 +54,7 @@ source = shot if shot is not None else upload
 
 if source is None:
     st.info(ui["no_photo"])
-    st.caption(ui["footer"])
+    show_footer(ui, adv)
     st.stop()
 
 img = Image.open(source)
@@ -78,10 +94,9 @@ else:                               # confident answer
     show_list(info["do_now"])
     st.write(f"**{ui['get_help']}:** {info['get_help']}")
 
-# 4. Heatmap (only if the photo passed the quality check, and only when asked for)
-if status != "retake":
+# 4. Heatmap (only if the photo passed the quality check, PyTorch is installed, and only when asked for)
+if status != "retake" and HEATMAP_AVAILABLE:
     if st.checkbox(ui["where_looked"]):
         st.image(engine.heatmap(img), caption=ui["heatmap_note"])
 
-st.caption(adv["disclaimer"])
-st.caption(ui["footer"])
+show_footer(ui, adv)
