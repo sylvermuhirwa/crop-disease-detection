@@ -20,3 +20,8 @@ demo_photos/
 my_photos/
 
 results/features.npz
+
+assets/gradcam_gallery.png
+results/demo_samples.json
+results/kaggle_cell.txt
+models/run3_balanced_best.pt
