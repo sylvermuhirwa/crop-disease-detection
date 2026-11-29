@@ -50,7 +50,9 @@ st.warning(ui["cassava_only"])
 
 # 2. Photo: upload, or take one with the camera
 upload = st.file_uploader(ui["upload"], type=["jpg", "jpeg", "png"])
-shot = st.camera_input(ui["camera"])
+shot = None
+if st.checkbox(ui["camera"]):        # the camera only starts when the user asks for it
+    shot = st.camera_input(ui["camera"], label_visibility="collapsed")
 source = shot if shot is not None else upload
 
 if source is None:
