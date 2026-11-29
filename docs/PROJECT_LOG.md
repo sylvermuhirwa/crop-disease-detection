@@ -147,3 +147,21 @@
 - Decision: show a visible notice ("This app only checks cassava leaves...") in both languages and report the limitation.
   Possible future work: a dedicated "not cassava" class trained with photos of other plants, or a general-purpose
   pretrained model's features. Neither has been tried.
+
+  
+## FINAL evaluation on the sealed test set (Run 2, calibrated, run once)
+- 2,140 test photos, not used for training, model choice, calibration or thresholds.
+- Model alone: accuracy 0.857, macro-F1 0.741.
+  Recall: CBB 0.541, CBSD 0.726, CGM 0.748, CMD 0.954, Healthy 0.705.
+  Precision: CBB 0.573, CBSD 0.795, CGM 0.784, CMD 0.944, Healthy 0.650.
+  Sick leaves called Healthy: 5.2% (98 of 1,882).
+- With the app's rules (not sure below 0.60, Healthy needs 0.80):
+  81.4% of photos get a confident answer; 92.7% of those are correct;
+  6.0 wrong confident answers per 100 photos; 0.6% of sick leaves get a confident "Healthy" (11 of 1,882).
+- Validation with the same rules: 82.4% / 92.7% / 6.0 / 0.7%. Test matched validation,
+  so the thresholds did not look overfitted to the validation set.
+- Uncertainty: CBB has 109 test photos, so its recall (0.541) is uncertain by roughly +/- 9 points.
+- Not measured on the test set: the photo-quality check (test photos are not on the laptop);
+  the baseline and Run 3 (only the chosen model was evaluated on the test set).
+- Limits: same source (Uganda) as the training data, noisy labels, no test with phone photos from Rwanda,
+  no field trial, the app cannot recognise non-cassava photos (see the earlier test), and it is not tested with farmers.
