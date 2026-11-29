@@ -31,6 +31,7 @@ def show_list(items):
 def show_footer(ui, adv):
     st.caption(adv["disclaimer"])
     st.caption(ui["footer"])
+    st.caption(ui["data_credit"])
     # Centered, as the very last line of the page
     st.markdown(
         f"<div style='text-align:center; margin-top:2rem; padding-bottom:1rem;'>"

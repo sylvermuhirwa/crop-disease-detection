@@ -18,7 +18,8 @@
     "tips_title": "Tips for a good photo",
     "footer": "This is a research prototype. It has not been tested with farmers.",
     "cassava_only": "This app only checks cassava leaves. If your plant is not cassava, ignore the result.",
-    "built_by": "Built by Sylver Muhirwa"
+    "built_by": "Built by Sylver Muhirwa",
+    "data_credit": "Non-commercial research prototype. Trained on the Cassava Leaf Disease Classification competition data (Makerere University and NaCRRI, Uganda). The app code does not save your photos."
   },
   "advice": {
     "disclaimer": "This app gives a first guess. It can be wrong. It does not replace an extension officer or an expert.",
