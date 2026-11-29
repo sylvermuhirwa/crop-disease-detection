@@ -83,14 +83,14 @@ The heatmap option needs PyTorch, timm and the PyTorch weights file (`models/run
 - **Guardrail design:** thresholds chosen on the validation set only (`scripts/guardrail_analysis.py`, `scripts/calibration.py`, `scripts/choose_thresholds.py`), then checked once on the test set (`scripts/final_test_eval.py`).
 - **Photo-quality check:** variance of the Laplacian (sharpness) and mean brightness (`app/quality.py`). Thresholds were set from 14 photos and are provisional.
 - **Full log of every step, result and decision:** [docs/PROJECT_LOG.md](docs/PROJECT_LOG.md).
-
+- **Training notebook:** [notebooks/cassava_training_kaggle.ipynb](notebooks/cassava_training_kaggle.ipynb). Training ran over several Kaggle sessions (some sessions crashed and were restarted), so not every cell's output is saved in it. The results of every run are recorded in the project log.
 ```
 app/        Streamlit app, engine, quality check, advice and translation files
 scripts/    export to ONNX, calibration, thresholds, Grad-CAM demo, final evaluation
 results/    calibration, saved predictions on validation and test sets
 models/     ONNX model used by the app
 docs/       project log and training histories
-notebooks/  Kaggle notebook (early copy)
+notebooks/  Kaggle training notebook (the code that trained the models)
 ```
 
 ## Limitations (please read)
